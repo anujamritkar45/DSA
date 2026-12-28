@@ -4,14 +4,14 @@ public:
         if(s.length()!=t.length()){
             return false;
         }
+        int freq[26]={0};
         for(int i=0;i<s.length();i++){
-            int j=0;
-            while(j<t.length() && s[i]!=t[j]){
-                j++;
-            }
-            if(j<t.length()){
-                t.erase(j,1);
-            }else{
+           freq[s[i]-'a']++;
+           freq[t[i]-'a']--;
+        }
+
+        for(int i=0;i<26;i++){
+            if(freq[i]!=0){
                 return false;
             }
         }
