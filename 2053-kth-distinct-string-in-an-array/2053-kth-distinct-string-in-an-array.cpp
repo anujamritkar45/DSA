@@ -7,6 +7,9 @@ public:
                 if(arr[i]==arr[j]){
                     freq++;
                 }
+                if(freq>1){
+                    break;
+                }
             }
             if(freq==1){
                 k--;
